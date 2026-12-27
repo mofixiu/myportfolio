@@ -152,61 +152,39 @@ body:not(.light-theme) #loading-screen {
     align-items: center;
 }
 
-.loading-brand {
-    align-items: center;
-    animation: logoFloat 2s ease-in-out infinite;
+/* The logo: the mark stands on the name's baseline, and the two i's in it are as tall as the name's
+   own letters. Everything is in ems, so its size is only ever the font size. */
+.loading-brand,
+.site-brand {
+    align-items: baseline;
     color: var(--primary-color);
     display: flex;
-    font-size: 2rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.45rem;
     font-weight: 600;
-    gap: 0.45rem;
-    justify-content: center;
-    letter-spacing: 0.04em;
+    gap: 0.298em;
+    letter-spacing: 0.01em;
     line-height: 1;
 }
 
-.loading-brand .brand-mark {
-    --brand-mark-size: 60px;
-}
-
-.loading-brand .brand-wordmark {
-    font-size: 2rem;
+.loading-brand {
+    animation: logoFloat 2s ease-in-out infinite;
+    font-size: 3rem;
+    justify-content: center;
 }
 
 .brand-mark {
-    --brand-mark-size: 48px;
     display: block;
-    flex: 0 0 var(--brand-mark-size);
-    height: var(--brand-mark-size);
-    overflow: hidden;
-    width: var(--brand-mark-size);
+    flex: none;
+    height: 1.168em;
+    width: 1.151em;
 }
 
-.brand-mark img {
+.brand-mark svg {
     display: block;
+    fill: currentColor;
     height: 100%;
-    max-width: none;
-    object-fit: fill;
-    transition: none;
-    width: auto;
-}
-
-.brand-wordmark {
-    color: var(--primary-color);
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.45rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    line-height: 1;
-    text-transform: lowercase;
-}
-
-.loading-brand .brand-wordmark {
-    font-weight: 600;
-}
-
-body:not(.light-theme) .brand-mark img {
-    filter: invert(1) brightness(1.2);
+    width: 100%;
 }
 
 @keyframes logoFloat {
@@ -274,10 +252,6 @@ body:not(.light-theme) .brand-mark img {
 
 /* Section dock: a strip of the same handmade paper, floating at the bottom of the screen. */
 .site-brand {
-    align-items: center;
-    color: var(--text-primary);
-    display: flex;
-    gap: 0.45rem;
     left: max(1.25rem, env(safe-area-inset-left));
     position: absolute;
     text-decoration: none;
@@ -285,7 +259,7 @@ body:not(.light-theme) .brand-mark img {
     z-index: 3;
 }
 
-.site-brand:hover .brand-wordmark {
+.site-brand:hover {
     color: var(--accent-color);
 }
 
@@ -1955,12 +1929,8 @@ body:not(.light-theme) .off-clock:focus-visible {
         justify-content: center;
     }
     
-    .site-brand .brand-mark {
-        --brand-mark-size: 42px;
-    }
-
-    .site-brand .brand-wordmark {
-        font-size: 1.3rem;
+    .site-brand {
+        font-size: 2.1rem;
     }
     
     .profile-image {
@@ -2032,12 +2002,8 @@ body:not(.light-theme) .off-clock:focus-visible {
         height: 280px;
     }
     
-    .site-brand .brand-mark {
-        --brand-mark-size: 40px;
-    }
-
-    .site-brand .brand-wordmark {
-        font-size: 1.2rem;
+    .site-brand {
+        font-size: 1.95rem;
     }
     
     .about-content {
@@ -3342,13 +3308,10 @@ body:not(.light-theme) .hv-note {
     }
 
     .site-brand {
+        font-size: 1.6rem;
         position: fixed;
-        top: 8px;
+        top: 11px;
         z-index: 1031;
-    }
-
-    .site-brand .brand-mark {
-        --brand-mark-size: 36px;
     }
 
     .hero-section > .container {

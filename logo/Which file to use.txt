@@ -1,0 +1,28 @@
+mofixiu logo
+
+Print (letterhead, invoices, business cards, signs)
+  mofixiu-logo.pdf
+  mofixiu-logo-black.pdf for a stamp, or anything that only prints in black
+
+Documents and slides
+  mofixiu-logo.png (see-through background)
+  mofixiu-logo.jpg (white background)
+
+Websites and apps
+  mofixiu-logo.svg (stays sharp at any size)
+  mofixiu-logo.webp (a small picture file)
+
+On a dark background
+  the ones ending in -light (cream) or -white
+
+Profile pictures (WhatsApp, Instagram, LinkedIn, GitHub)
+  mofixiu-profile.png
+
+Only room for the symbol
+  the ones starting with mofixiu-mark
+
+Browser tab and phone icons
+  the icons folder
+
+Colours: dark #322d26, cream #f4ecde
+Lettering: Montserrat SemiBold, free from Google Fonts

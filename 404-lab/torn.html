@@ -6,9 +6,9 @@
     <title>Page not found · Mofiyinfoluwa Ebo</title>
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#171512">
-    <link rel="icon" type="image/svg+xml" href="https://mofiyinebo.com/favicon.svg?v=20261010-dark-icon">
-    <link rel="icon" type="image/png" href="https://mofiyinebo.com/favicon-96x96.png?v=20261010-dark-icon" sizes="96x96">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://mofiyinebo.com/apple-touch-icon.png?v=20261010-dark-icon">
+    <link rel="icon" type="image/svg+xml" href="https://mofiyinebo.com/favicon.svg?v=20261227-new-logo">
+    <link rel="icon" type="image/png" href="https://mofiyinebo.com/favicon-96x96.png?v=20261227-new-logo" sizes="96x96">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://mofiyinebo.com/apple-touch-icon.png?v=20261227-new-logo">
     <script>
         // Match the portfolio: cream paper unless the visitor chose dark.
         try {
@@ -32,7 +32,7 @@
             --ink-soft: #6b6256;
             --ink-faint: rgba(50, 45, 38, 0.13);
             --graphite: #57524b;
-            --heart: #b8432f;
+            --red-ink: #b8432f;
             --shadow: rgba(58, 40, 24, 0.32);
         }
 
@@ -47,7 +47,7 @@
             --ink-soft: #b9b0a2;
             --ink-faint: rgba(243, 234, 219, 0.1);
             --graphite: #d2c8b9;
-            --heart: #e0715c;
+            --red-ink: #e0715c;
             --shadow: rgba(0, 0, 0, 0.55);
         }
 
@@ -104,37 +104,30 @@
         }
 
         .brand {
-            align-items: center;
+            align-items: baseline;
             color: var(--ink);
             display: inline-flex;
-            gap: 0.45rem;
+            font-size: 1.9rem;
+            font-weight: 600;
+            gap: 0.298em;
+            letter-spacing: 0.01em;
+            line-height: 1;
             text-decoration: none;
         }
 
+        /* Sized in ems, so the i's in the mark stay as tall as the name's letters. */
         .brand-mark {
             display: block;
-            flex: 0 0 44px;
-            height: 44px;
-            overflow: hidden;
-            width: 44px;
+            flex: none;
+            height: 1.168em;
+            width: 1.151em;
         }
 
-        .brand-mark img {
+        .brand-mark svg {
             display: block;
+            fill: currentColor;
             height: 100%;
-            max-width: none;
-            width: auto;
-        }
-
-        [data-theme="dark"] .brand-mark img {
-            filter: invert(1) brightness(1.2);
-        }
-
-        .brand-wordmark {
-            font-size: 1.35rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            line-height: 1;
+            width: 100%;
         }
 
         .theme-toggle {
@@ -264,9 +257,9 @@
             padding: 0.55cqi 0;
         }
 
-        /* Crossed out by hand, in the same red ink as the heart. */
+        /* Crossed out by hand in red ink. */
         .toc-missing s {
-            text-decoration-color: var(--heart);
+            text-decoration-color: var(--red-ink);
             text-decoration-thickness: 2px;
         }
 
@@ -299,7 +292,7 @@
 
         .toc a:hover .label,
         .toc a:focus-visible .label {
-            color: var(--heart);
+            color: var(--red-ink);
         }
 
         .toc a:hover .leader {
@@ -494,7 +487,7 @@
         }
 
         .bracket:hover {
-            color: var(--heart);
+            color: var(--red-ink);
         }
 
         .page-right .folio {
@@ -707,8 +700,8 @@
 </head>
 <body>
     <header class="top">
-        <a class="brand" href="https://mofiyinebo.com/" aria-label="Mofixiu home">
-            <span class="brand-mark" aria-hidden="true"><img src="https://mofiyinebo.com/mofixiu-transparent.png" alt=""></span>
+        <a class="brand" href="https://mofiyinebo.com/" aria-label="mofixiu home">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 138 140"><path d="M84 76L84 140L54 140L54 76L26 76L26 140L0 140L0 40C0 17.909 17.909 0 40 0C50.965 0 61.448 4.501 69 12.45C76.552 4.501 87.036 0 98 0C120.091 0 138 17.909 138 40L138 140L112 140L112 76ZM22 40C22 49.941 30.059 58 40 58C49.941 58 58 49.941 58 40C58 30.059 49.941 22 40 22C30.059 22 22 30.059 22 40ZM80 40C80 49.941 88.059 58 98 58C107.941 58 116 49.941 116 40C116 30.059 107.941 22 98 22C88.059 22 80 30.059 80 40Z"/></svg></span>
             <span class="brand-wordmark">mofixiu</span>
         </a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
