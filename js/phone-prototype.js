@@ -373,6 +373,7 @@
             if (!from || reducedMotion.matches) {
                 this.stage.replaceChildren(to);
                 this.busy = false;
+                this.moveOn(id, to);
                 return;
             }
 
@@ -384,6 +385,17 @@
             to.querySelector('.pp-shot').style.clipPath = '';
             to.classList.remove('is-entering');
             this.busy = false;
+            this.moveOn(id, to);
+        }
+
+        // A screen with `next`, such as a loading screen, moves on by itself unless it's left first.
+        moveOn(id, layer) {
+            const { next } = this.app.screens[id];
+            if (!next) return;
+            this.preload(next.to);
+            setTimeout(() => {
+                if (this.current && this.current.layer === layer) this.navigate(next.to, next.t);
+            }, next.after);
         }
 
         // Splits a bottom-sheet screenshot into a fading scrim and a sliding sheet.
@@ -556,6 +568,11 @@
                         this.cursor.classList.add('is-holding');
                         await Promise.all([this.cursorTo(72, 55, 420), this.back()]);
                         this.cursor.classList.remove('is-holding');
+                    } else if (step === 'wait') {
+                        // The screen moves on by itself; what it leads to gets a longer look.
+                        while (alive() && this.app.screens[this.current.id].next) await pause(80);
+                        await this.whenSettled(alive);
+                        await pause(900);
                     }
                 }
                 await pause(1500);

@@ -1,6 +1,8 @@
 // Screen maps for the interactive phone prototypes (rendered by js/phone-prototype.js).
 // Hotspot boxes are percentages of the screen: x, y, w, h. `to` is a screen id, 'back',
 // or { personaId: screenId }. `t` is the transition: push (the default fade-up), tab, fade, sheet or scroll.
+// `next` moves a screen on by itself after a while. A demo lists hotspot ids, plus 'back' (an edge swipe)
+// and 'wait' (for a screen with `next`).
 // Images come from screenshots/device/<app>/ (full size) and .../sm/ (card previews).
 (function () {
     'use strict';
@@ -633,13 +635,16 @@
     };
 
     // Haze Couture ---------------------------------------------------------------------------
-    // Screens that show other people's details, addresses or emails were left out of the set.
+    // Version 1.12.2, drawn from the app's own design boards, so the people, prices and
+    // addresses are samples. Screens link only where the next one shows the same piece.
     const hazeTabs = (skip) => tabBar(90, 7.5, [
-        ['tab-shop', 'Shop', '03-shop'],
-        null, // Explore: no screenshot
-        ['tab-cart', 'Cart', '07-cart'],
-        null // Muse profile: no screenshot
-    ].map((tab) => (tab && tab[0] === skip ? null : tab)), 10, 90);
+        ['tab-shop', 'Shop', 'shop'],
+        ['tab-wardrobes', 'Wardrobes', 'wardrobes'],
+        ['tab-cart', 'Cart', 'cart'],
+        ['tab-muse', 'Muse', 'muse']
+    ].map((tab) => (tab[0] === skip ? null : tab)), 10, 90);
+    const hazeBack = back(0, 7, 14, 6);
+    const hazeChats = { id: 'chats', label: 'Open your chats', to: 'chats', x: 86, y: 7, w: 13, h: 6 };
 
     // A shipped App Store app, so it is presented as a tour rather than a prototype.
     const haze = {
@@ -647,166 +652,231 @@
         screenLabel: 'Haze Couture app tour',
         base: 'screenshots/device/haze/',
         island: true,
-        start: '01-onboarding',
-        chips: ['01-onboarding', '03-shop', '05-tryon', '09-talk', '12-poll', '14-pay-for-me', '16-garment-scan', '18-trip-wardrobe', '21-teen-approval'],
+        start: 'shop',
+        chips: ['shop', 'product', 'tryon', 'talk', 'wardrobes', 'garment-scan', 'muse', 'poll', 'pay-for-me', 'body-scan'],
         screens: {
-            '01-onboarding': {
-                label: 'Body scan intro',
-                hotspots: [
-                    { id: 'maybe-later', label: 'Maybe later', to: '03-shop', t: 'fade', x: 7, y: 89, w: 41.6, h: 5 },
-                    { id: 'start-scan', label: 'Start scan', to: '02-scan-building', x: 52, y: 89, w: 40, h: 5 }
-                ]
-            },
-            '02-scan-building': {
-                label: 'Building your body scan',
-                hotspots: [{ id: 'next', label: 'Next', to: '03-shop', t: 'fade', x: 6.7, y: 88.9, w: 86.6, h: 4.4 }]
-            },
-            '03-shop': {
+            shop: {
                 label: 'Shop',
                 hotspots: [
-                    { id: 'heritage', label: 'Open Heritage Trail', to: '04-product', x: 50.3, y: 13.8, w: 48.6, h: 44.7 },
-                    { id: 'tryons', label: 'Your try-ons', to: '06-tryons', x: 75, y: 7, w: 10, h: 6 },
-                    { id: 'chats', label: 'Open a group chat', to: '11-group-menu', x: 87, y: 7, w: 11, h: 6 },
-                    { id: 'search', label: 'Search with Haze', to: '08-search', x: 84, y: 80.5, w: 11, h: 6 },
+                    { id: 'filter', label: 'Filter', to: 'filter', t: 'sheet', x: 0, y: 7, w: 14, h: 6 },
+                    hazeChats,
+                    { id: 'zendaya', label: 'Open the Zendaya dress', to: 'product', x: 50.7, y: 63.3, w: 47.8, h: 26 },
+                    { id: 'search', label: 'Magic search', to: 'search', x: 83, y: 80, w: 13.5, h: 6.4 },
                     ...hazeTabs('tab-shop')
                 ]
             },
-            '04-product': {
-                label: 'Product in 3D', back: '03-shop',
+            filter: {
+                label: 'Filter', sheetTop: 21.4, back: 'shop',
                 hotspots: [
-                    back(2, 7, 11, 6),
-                    { id: 'try-on', label: 'Try on', to: '05-tryon', x: 62.8, y: 90.7, w: 25.5, h: 4.2 }
+                    { id: 'scrim', label: 'Close the filter', to: 'back', x: 0, y: 0, w: 100, h: 21 },
+                    { id: 'close', label: 'Close the filter', to: 'back', x: 82.5, y: 22.7, w: 12, h: 6 }
                 ]
             },
-            '05-tryon': {
-                label: 'Try-on', back: '04-product',
+            product: {
+                label: 'Product page', back: 'shop',
                 hotspots: [
-                    back(2, 6.5, 11, 6),
-                    { id: 'exit', label: 'Exit try-on', to: 'back', x: 57.2, y: 91.7, w: 27.2, h: 4.1 }
+                    hazeBack,
+                    hazeChats,
+                    { id: 'details', label: 'Size and details', to: 'details', t: 'sheet', x: 80.5, y: 80.4, w: 12, h: 6 },
+                    { id: 'try-on', label: 'Try on', to: 'making', x: 69.4, y: 87.2, w: 25.2, h: 5.8 }
                 ]
             },
-            '06-tryons': {
-                label: 'Your try-ons', back: '03-shop',
+            details: {
+                label: 'Size and details', sheetTop: 44.8, back: 'product',
+                hotspots: [{ id: 'scrim', label: 'Close the details', to: 'back', x: 0, y: 0, w: 100, h: 46 }]
+            },
+            making: {
+                label: 'Making the try-on', back: 'product', next: { to: 'tryon', t: 'fade', after: 2200 },
                 hotspots: [
-                    back(2, 7, 11, 6),
-                    { id: 'heritage', label: 'Open the Heritage Trail try-on', to: '05-tryon', x: 52, y: 19.5, w: 45.8, h: 35.2 }
+                    hazeBack,
+                    { id: 'cancel', label: 'Cancel', to: 'back', x: 35, y: 74.5, w: 30, h: 7 },
+                    { id: 'exit', label: 'Exit try-on', to: 'back', x: 62, y: 90.4, w: 32.4, h: 5.8 }
                 ]
             },
-            '07-cart': { label: 'Cart', hotspots: hazeTabs('tab-cart') },
-            '08-search': {
-                label: 'Magic search', back: '03-shop',
+            tryon: {
+                label: 'Try-on', back: 'product',
                 hotspots: [
-                    back(2, 7, 11, 6),
-                    { id: 'talk', label: 'Talk to Haze', to: '09-talk', x: 84, y: 91, w: 13, h: 7 }
+                    hazeBack,
+                    { id: 'exit', label: 'Exit try-on', to: 'back', x: 62, y: 90.4, w: 32.4, h: 5.8 }
                 ]
             },
-            '09-talk': {
-                label: 'Talk to Haze', back: '08-search',
+            search: {
+                label: 'Magic search', back: 'shop',
                 hotspots: [
-                    back(2, 7, 11, 6),
-                    { id: 'try-on', label: 'Try on the Linen Pant Set', to: '10-tryon-linen', x: 34, y: 84.9, w: 28, h: 4.6 }
+                    hazeBack,
+                    { id: 'ask', label: 'Search for a dress', to: 'results', x: 4, y: 91.4, w: 79, h: 6.8 },
+                    { id: 'talk', label: 'Talk to Haze', to: 'talk', x: 84, y: 91.4, w: 12, h: 6.8 }
                 ]
             },
-            '10-tryon-linen': {
-                label: 'Try-on', back: '09-talk',
+            results: {
+                label: 'Search results', back: 'search',
                 hotspots: [
-                    back(2, 7, 11, 6),
-                    { id: 'exit', label: 'Exit try-on', to: 'back', x: 63.3, y: 91, w: 29.5, h: 4.4 }
+                    hazeBack,
+                    { id: 'clear', label: 'Clear the search', to: 'back', x: 73, y: 91.4, w: 11.5, h: 6.8 }
                 ]
             },
-            '11-group-menu': {
-                label: 'Group chat tools', back: '03-shop',
+            talk: { label: 'Talk to Haze', back: 'search', hotspots: [hazeBack] },
+            wardrobes: {
+                label: 'Wardrobes',
                 hotspots: [
-                    { id: 'close', label: 'Close menu', to: 'back', x: 0, y: 0, w: 100, h: 18 },
-                    { id: 'poll', label: 'Create an outfit poll', to: '12-poll', t: 'sheet', x: 5, y: 21.8, w: 55, h: 4.6 }
+                    hazeChats,
+                    { id: 'personal', label: 'Personal wardrobes', to: 'personal', t: 'tab', x: 51, y: 12.8, w: 42, h: 4.8 },
+                    { id: 'saturday', label: 'Open Saturday brunch', to: 'wardrobe', x: 1.2, y: 18, w: 47.3, h: 24.6 },
+                    ...hazeTabs('tab-wardrobes')
                 ]
             },
-            '12-poll': {
-                label: 'Outfit poll', sheetTop: 47, back: '11-group-menu',
+            wardrobe: {
+                label: 'Saturday brunch', back: 'wardrobes',
                 hotspots: [
-                    { id: 'scrim', label: 'Close poll', to: 'back', x: 0, y: 0, w: 100, h: 46 },
-                    { id: 'close', label: 'Close poll', to: 'back', x: 84, y: 49, w: 9, h: 5 },
-                    { id: 'send', label: 'Send poll', to: 'back', x: 9.2, y: 90.7, w: 81.6, h: 4.4 }
+                    hazeBack,
+                    hazeChats,
+                    { id: 'try-on-wardrobe', label: 'Try on the wardrobe', to: 'wardrobe-tryon', x: 5, y: 89, w: 90, h: 6.8 }
                 ]
             },
-            '13-chat-menu': {
-                label: 'Chat tools', back: '03-shop',
+            'wardrobe-tryon': {
+                label: 'Wardrobe try-on', back: 'wardrobe',
                 hotspots: [
-                    { id: 'close', label: 'Close menu', to: 'back', x: 0, y: 0, w: 100, h: 18 },
-                    { id: 'pay-for-me', label: 'Request a Pay For Me', to: '14-pay-for-me', x: 5, y: 73.2, w: 55, h: 4.4 }
+                    hazeBack,
+                    { id: 'exit', label: 'Exit try-on', to: 'back', x: 62, y: 91.7, w: 32.4, h: 5.8 }
                 ]
             },
-            '14-pay-for-me': {
-                label: 'Pay For Me', back: '13-chat-menu',
+            personal: {
+                label: 'Your own clothes', back: 'wardrobes',
                 hotspots: [
-                    back(2, 7, 11, 6),
-                    { id: 'continue', label: 'Send the request', to: 'back', x: 5.8, y: 60.4, w: 88.4, h: 4.5 }
+                    hazeChats,
+                    { id: 'haze-wardrobes', label: 'Haze wardrobes', to: 'wardrobes', t: 'tab', x: 7, y: 12.8, w: 42, h: 4.8 },
+                    { id: 'scan', label: 'Scan clothes', to: 'garment-scan', x: 60.5, y: 83.2, w: 36, h: 5.4 },
+                    ...hazeTabs('tab-wardrobes')
                 ]
             },
-            '15-wardrobes': {
-                label: 'Personal wardrobe', back: '03-shop',
+            'garment-scan': {
+                label: 'Scan a garment', back: 'personal',
                 hotspots: [
-                    back(2, 7, 11, 6),
-                    { id: 'scan-first', label: 'Scan your first garment', to: '16-garment-scan', x: 26.9, y: 71, w: 46.1, h: 4.1 },
-                    { id: 'scan', label: 'Scan clothes', to: '16-garment-scan', x: 62.5, y: 87.6, w: 32.5, h: 4.1 }
+                    { id: 'close', label: 'Close the camera', to: 'back', x: 2.5, y: 8.4, w: 14, h: 6.6 },
+                    { id: 'shutter', label: 'Take the photo', to: 'garment-details', x: 39, y: 83.4, w: 22, h: 9.8 }
                 ]
             },
-            '16-garment-scan': {
-                label: 'Scan a garment', back: '15-wardrobes',
+            'garment-details': {
+                label: 'Garment details', back: 'garment-scan',
                 hotspots: [
-                    { id: 'close', label: 'Close camera', to: 'back', x: 4, y: 8.6, w: 12, h: 6 },
-                    { id: 'shutter', label: 'Take photo', to: '17-garment-details', x: 40, y: 83.5, w: 20, h: 9.5 }
+                    hazeBack,
+                    { id: 'save', label: 'Save to my own clothes', to: 'personal', t: 'tab', x: 5, y: 88, w: 90, h: 6.5 }
                 ]
             },
-            '17-garment-details': {
-                label: 'Garment details', back: '16-garment-scan',
+            cart: {
+                label: 'Cart',
                 hotspots: [
-                    back(2, 7, 11, 6),
-                    { id: 'save', label: 'Save to my own clothes', to: '22-extracting', t: 'tab', x: 5.8, y: 90.7, w: 88.2, h: 4.5 }
+                    { id: 'chats', label: 'Open your chats', to: 'chats', x: 72, y: 7, w: 12.5, h: 6 },
+                    { id: 'orders', label: 'Orders', to: 'orders', t: 'tab', x: 51, y: 12.8, w: 42, h: 4.8 },
+                    { id: 'checkout', label: 'Check out', to: 'checkout', t: 'sheet', x: 4, y: 81.7, w: 92, h: 6.5 },
+                    ...hazeTabs('tab-cart')
                 ]
             },
-            '22-extracting': {
-                label: 'Extracting garment', back: '15-wardrobes',
+            checkout: {
+                label: 'Checkout', sheetTop: 7.1, back: 'cart',
                 hotspots: [
-                    back(2, 7, 11, 6),
-                    { id: 'scan', label: 'Scan clothes', to: '16-garment-scan', x: 62.5, y: 87.5, w: 32.5, h: 4.3 }
+                    { id: 'close', label: 'Close checkout', to: 'back', x: 3, y: 8.4, w: 13, h: 6 },
+                    { id: 'complete', label: 'Complete the order', to: 'order-placed', t: 'fade', x: 5, y: 87, w: 90, h: 6 }
                 ]
             },
-            '18-trip-wardrobe': {
-                label: 'Shared wardrobe', back: '15-wardrobes',
+            'order-placed': {
+                label: 'Order placed', back: 'cart',
                 hotspots: [
-                    back(2, 7, 11, 6),
-                    { id: 'suggestions', label: 'Wardrobe suggestions', to: '19-suggestions', t: 'sheet', x: 26.5, y: 16.4, w: 38.5, h: 4 }
+                    { id: 'view-order', label: 'View the order', to: 'orders', t: 'tab', x: 8, y: 64.3, w: 84, h: 6 },
+                    { id: 'keep-shopping', label: 'Continue shopping', to: 'shop', t: 'tab', x: 8, y: 71.5, w: 84, h: 6 }
                 ]
             },
-            '19-suggestions': {
-                label: 'Suggestions', sheetTop: 52, back: '18-trip-wardrobe',
+            orders: {
+                label: 'Orders', back: 'cart',
                 hotspots: [
-                    { id: 'scrim', label: 'Close suggestions', to: 'back', x: 0, y: 0, w: 100, h: 51 },
-                    { id: 'close', label: 'Close suggestions', to: 'back', x: 83, y: 53.5, w: 10, h: 6 },
-                    { id: 'decline', label: 'Decline suggestion', to: 'back', x: 10.3, y: 85.3, w: 37.8, h: 4.7 },
-                    { id: 'accept', label: 'Accept suggestion', to: 'back', x: 51.5, y: 85.3, w: 37.9, h: 4.7 }
+                    hazeChats,
+                    { id: 'cart', label: 'Cart', to: 'cart', t: 'tab', x: 7, y: 12.8, w: 42, h: 4.8 },
+                    ...hazeTabs('tab-cart')
                 ]
             },
-            '20-account': {
-                label: 'Account', back: '03-shop',
+            muse: {
+                label: 'Muse',
                 hotspots: [
-                    back(2, 7, 11, 6),
-                    { id: 'profile-sharing', label: 'Profile sharing', to: '23-profile-sharing', x: 4.4, y: 12.9, w: 89.2, h: 6.3 }
+                    hazeChats,
+                    { id: 'story', label: 'Open Chloé’s story', to: 'story', x: 3, y: 25.5, w: 18, h: 10.5 },
+                    { id: 'calendar', label: 'Outfit calendar', to: 'calendar', x: 85, y: 38, w: 14, h: 5.8 },
+                    ...hazeTabs('tab-muse')
                 ]
             },
-            '23-profile-sharing': { label: 'Profile sharing', back: '20-account', hotspots: [back(2, 7, 11, 6)] },
-            '21-teen-approval': {
-                label: 'Guardian approval', back: '20-account',
+            story: {
+                label: 'A story', back: 'muse',
+                hotspots: [{ id: 'close', label: 'Close the story', to: 'back', x: 83, y: 11.2, w: 14, h: 6.6 }]
+            },
+            calendar: { label: 'Outfit calendar', back: 'muse', hotspots: [hazeBack] },
+            chats: {
+                label: 'Chats', back: 'shop',
                 hotspots: [
-                    back(2, 7, 11, 6),
-                    { id: 'approve', label: 'Approve', to: 'back', x: 6.8, y: 65.5, w: 86.2, h: 4.4 },
-                    { id: 'decline', label: 'Decline', to: 'back', x: 6.8, y: 72, w: 86.2, h: 5 }
+                    hazeBack,
+                    { id: 'chloe', label: 'Open the chat with Chloé', to: 'chat', x: 0, y: 19.9, w: 100, h: 8.2 },
+                    { id: 'weekend', label: 'Open Weekend fits', to: 'poll', x: 0, y: 28.1, w: 100, h: 8.2 }
                 ]
+            },
+            chat: {
+                label: 'Chat', back: 'chats',
+                hotspots: [
+                    back(0, 7, 12, 6),
+                    { id: 'zendaya', label: 'Open the Zendaya dress', to: 'product', x: 12.9, y: 52.1, w: 41.8, h: 31.2 },
+                    { id: 'plus', label: 'Chat tools', to: 'chat-menu', x: 2, y: 91.4, w: 13, h: 6.4 }
+                ]
+            },
+            poll: { label: 'Outfit poll', back: 'chats', hotspots: [back(0, 7, 12, 6)] },
+            'chat-menu': {
+                label: 'Chat tools', back: 'chat',
+                hotspots: [
+                    { id: 'close', label: 'Close the menu', to: 'back', x: 0, y: 0, w: 100, h: 20 },
+                    { id: 'close-below', label: 'Close the menu', to: 'back', x: 0, y: 87, w: 100, h: 13 },
+                    { id: 'pay-for-me', label: 'Request a Pay For Me', to: 'pay-for-me-items', t: 'sheet', x: 4, y: 72.3, w: 92, h: 6.4 }
+                ]
+            },
+            'pay-for-me-items': {
+                label: 'Pick what they pay for', sheetTop: 13.4, back: 'chat-menu',
+                hotspots: [
+                    { id: 'scrim', label: 'Close Pay For Me', to: 'back', x: 0, y: 0, w: 100, h: 13 },
+                    { id: 'close', label: 'Close Pay For Me', to: 'back', x: 82, y: 15, w: 13, h: 6 },
+                    { id: 'continue', label: 'Send the request', to: 'pay-for-me', x: 9, y: 90.2, w: 82, h: 6 }
+                ]
+            },
+            'pay-for-me': {
+                label: 'Pay For Me', back: 'chat',
+                hotspots: [
+                    hazeBack,
+                    { id: 'continue', label: 'Continue', to: 'chat', t: 'fade', x: 5, y: 57, w: 90, h: 6 }
+                ]
+            },
+            'body-scan': {
+                label: 'Body scan', back: 'shop',
+                hotspots: [
+                    { id: 'close', label: 'Maybe later', to: 'shop', t: 'fade', x: 82, y: 15, w: 13, h: 6 },
+                    { id: 'maybe-later', label: 'Maybe later', to: 'shop', t: 'fade', x: 7, y: 88.6, w: 41.8, h: 6 },
+                    { id: 'start-scan', label: 'Start scan', to: 'scan-intro', x: 51.2, y: 88.6, w: 41.8, h: 6 }
+                ]
+            },
+            'scan-intro': {
+                label: 'How the scan works', back: 'body-scan',
+                hotspots: [
+                    back(3, 8, 14, 6.4),
+                    { id: 'continue', label: 'Continue', to: 'scan-photo', x: 9, y: 90.7, w: 82, h: 6 }
+                ]
+            },
+            'scan-photo': {
+                label: 'Taking the photos', back: 'scan-intro',
+                hotspots: [
+                    { id: 'close', label: 'Close the camera', to: 'back', x: 8, y: 86, w: 15, h: 7 },
+                    { id: 'capture', label: 'Take the photo', to: 'reason', x: 50, y: 85, w: 19.7, h: 9 }
+                ]
+            },
+            reason: {
+                label: 'What you shop for', back: 'scan-photo',
+                hotspots: [{ id: 'next', label: 'Next', to: 'shop', t: 'fade', x: 6, y: 88.2, w: 88, h: 6 }]
             }
         },
-        demo: ['start-scan', 'next', 'heritage', 'try-on', 'exit', 'back', 'search', 'talk', 'try-on'],
-        preview: ['03-shop', '05-tryon', '09-talk', '12-poll']
+        demo: ['zendaya', 'try-on', 'wait', 'exit', 'back', 'tab-wardrobes', 'saturday', 'back', 'tab-muse', 'tab-shop', 'search', 'talk'],
+        preview: ['shop', 'tryon', 'talk', 'poll']
     };
 
     // Escra (card preview only) ----------------------------------------------------------
