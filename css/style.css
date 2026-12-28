@@ -854,11 +854,11 @@ body.light-theme .social-links a:hover {
 
 /* Section Styles */
 section {
-    padding: 6rem 0;
+    padding: 3.5rem 0;
 }
 
 .section-header {
-    margin-bottom: 4rem;
+    margin-bottom: 2.5rem;
 }
 
 .section-kicker {
@@ -1950,7 +1950,7 @@ body:not(.light-theme) .off-clock:focus-visible {
 
 @media (max-width: 576px) {
     section {
-        padding: 4rem 0;
+        padding: 2.5rem 0;
     }
     
     .hero-section {
@@ -2004,10 +2004,6 @@ body:not(.light-theme) .off-clock:focus-visible {
     
     .site-brand {
         font-size: 1.95rem;
-    }
-    
-    .about-content {
-        text-align: center;
     }
 }
 
