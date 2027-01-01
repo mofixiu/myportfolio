@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // The year in the footer follows the calendar; the one in index.html is for browsers without scripts.
+    document.getElementById('year').textContent = new Date().getFullYear();
+
     initializeTheme();
     
     initializeLoadingScreen();
